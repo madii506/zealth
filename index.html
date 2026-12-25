@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZEALTH</title>
+<meta name="description" content="Stocks, pre-IPO and dollar yield held behind Zcash. Buy them on Solana from a wallet made in your browser and funded through Zcash's shielded pool.">
+<meta property="og:title" content="ZEALTH">
+<meta property="og:description" content="Stocks, pre-IPO and dollar yield held behind Zcash.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.png">
+<meta name="theme-color" content="#070605">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/zealth.css?v=1">
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="ZEALTH"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#EC7A0C"/></linearGradient><linearGradient id="lg2" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#FFE36E"/><stop offset=".55" stop-color="#FFB627"/><stop offset="1" stop-color="#F2810F"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#lg1)"/><circle cx="32" cy="32" r="26" fill="url(#lg2)"/><path d="M23 21.5h18L23 42.5h18" fill="none" stroke="#0b0906" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ZEALTH</b></a>
+  <nav class="links" id="links">
+    <a href="#vault">Vault</a><a href="#how">How</a><a href="#keys">Keys</a><a href="#fund">Fund</a><a href="#portfolio">Portfolio</a><a href="#zcash">Zcash</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="right">
+    <a class="capill" id="caPill" hidden href="#token"><span>CA</span><code></code></a>
+    <div class="wchip" id="wchip"><button class="btn sm ghostbtn" type="button" id="wConnect"><span class="dot"></span>Connect wallet</button><div class="wmenu" id="wMenu" hidden></div></div>
+    <a class="btn sm gold" href="#vault">Open the vault</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hgrid">
+    <div class="htext">
+      <p class="kick rv"><i></i>Stealth wealth · on Solana · shielded by Zcash</p>
+      <h1 class="split">Stocks, pre-IPO and dollar yield. <em>Held behind Zcash.</em></h1>
+      <p class="lede rv" style="--d:140ms">ZEALTH is a private vault on Solana. Buy tokenized stocks like the S&amp;P 500 and NVIDIA, pre-IPO exposure to OpenAI and Anthropic, and dollar yield, from a wallet that is made in your browser and funded through <b>Zcash's shielded pool</b>. Your main wallet never touches it, so nobody can tie the portfolio to you.</p>
+      <div class="ctas rv" style="--d:220ms">
+        <a class="btn gold big" href="#vault"><span class="dot"></span>Open the vault</a>
+        <a class="btn big line" href="#how">How it stays private</a>
+      </div>
+      <button class="hca rv" type="button" id="heroCA" hidden style="--d:260ms"><span>$ZEALTH</span><code></code><b>Copy</b></button>
+    </div>
+    <div class="hcoin rv" style="--d:100ms"><canvas id="coin" aria-label="A gold coin with a Z, made of particles"></canvas><div class="hcap mono">Stocks · Pre-IPO · Yield</div></div>
+  </div>
+  <div class="stats rv" style="--d:300ms" id="stats">
+    <div><span>S&amp;P 500 · SPYx</span><b id="sSpy">—</b><small id="sSpyC"></small></div>
+    <div><span>OpenAI · pre-IPO</span><b id="sOai">—</b><small id="sOaiC"></small></div>
+    <div><span>NVIDIA · NVDAx</span><b id="sNvda">—</b><small id="sNvdaC"></small></div>
+    <div><span>ZEC · Zcash</span><b id="sZec">—</b><small id="sZecC"></small></div>
+    <p class="src mono" id="statsSrc">Reading Jupiter and CoinGecko…</p>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="mtrack" id="mAssets"><span>Loading the board…</span></div></div>
+
+<!-- VAULT -->
+<section class="sec" id="vault">
+  <div class="shead rv"><span class="num">01</span><span class="lbl">The vault</span><span class="ln"></span><span class="st mono" id="earnState">Reading the board…</span></div>
+  <h2 class="split">Real stocks, pre-IPO and yield. <em>One private wallet.</em></h2>
+  <p class="sub rv">Every price on this board is live from Jupiter, Solana's main swap router. Pick an asset, choose a vault key, and buy it with SOL. The swap is built by Jupiter, signed in this browser by the key, and sent straight to Solana. ZEALTH never holds your money.</p>
+  <div class="vgrid">
+    <div class="card board rv" id="toolEarn">
+      <div class="ch"><b>The board</b><div class="tabs" id="earnTabs"><button class="chip on" type="button" data-k="stock">Stocks</button><button class="chip" type="button" data-k="pre">Pre-IPO</button><button class="chip" type="button" data-k="yield">Yield</button></div></div>
+      <div class="assets" id="assets"><div class="empty">Reading the board…</div></div>
+    </div>
+    <div class="card buy rv" style="--d:120ms">
+      <div class="ch"><b>Buy from a vault key</b><span class="mono dim">Jupiter · signed here</span></div>
+      <div class="pick" id="pickBox"><span class="dim">Pick an asset on the board.</span></div>
+      <div id="earnBuy">
+        <label class="lab" for="eGhost">Vault key</label>
+        <select class="in" id="eGhost"></select>
+        <label class="lab" for="eAmt">Spend (SOL)</label>
+        <input class="in" id="eAmt" inputmode="decimal" placeholder="0.1" autocomplete="off">
+        <div class="row"><button class="btn line" type="button" id="eQuote">Get a live quote</button><button class="btn gold" type="button" id="eGo" disabled>Sign and buy</button></div>
+        <div class="out" id="eOut"></div>
+        <p class="msg" id="earnMsg"></p>
+      </div>
+      <p class="small dim">A quote shows the exact amount out and the price impact before anything is signed. Slippage is capped at 1.5%.</p>
+    </div>
+  </div>
+  <div class="trio">
+    <article class="card info rv"><span class="tag">Stocks</span><h3>xStocks</h3><p>Tokens backed one to one by real shares that their issuer, Backed Finance, holds in custody. They track the S&amp;P 500, the Nasdaq 100, NVIDIA, Tesla, SpaceX, Alphabet, Meta and Circle, and they trade around the clock on Solana, weekends included.</p></article>
+    <article class="card info rv" style="--d:90ms"><span class="tag">Pre-IPO</span><h3>PreStocks</h3><p>Tokens that track private companies before they list: OpenAI, Anthropic, Anduril, Neuralink and Polymarket. A pre-IPO token is not a share on the company's cap table; it is exposure through the issuer's structure, so read their terms.</p></article>
+    <article class="card info rv" style="--d:180ms"><span class="tag">Yield</span><h3>USDY</h3><p>Ondo's dollar token, backed by short-term US Treasuries and bank deposits. The yield shows up in the price, which rises over time instead of paying out, so holding it is the whole job.</p></article>
+  </div>
+  <p class="note rv">None of these tokens are offered to US persons, and their issuers can pause or freeze them. ZEALTH shows them and routes swaps; it does not issue, hold or recommend anything.</p>
+</section>
+
+<!-- HOW -->
+<section class="sec how" id="how">
+  <div class="shead rv"><span class="num">02</span><span class="lbl">How it stays private</span><span class="ln"></span></div>
+  <div class="hwrap">
+    <div class="hstick">
+      <h2 class="split">A wallet with no past, <em>funded through a pool nobody can read.</em></h2>
+      <p class="sub rv">On Solana every transfer is public forever. One link between your main wallet and the wallet that holds your stocks, and anyone can read your whole portfolio. ZEALTH breaks that link in four steps.</p>
+      <div class="hprog"><i id="hprog"></i></div>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="stp"><span class="n">1</span><h3>Make a vault key</h3><p>A brand-new Solana keypair, made in this browser with tweetnacl. It has no history, so it links to nothing. The private key never leaves the page: it lives in this browser and in the key file you download.</p><a href="#keys">Make one →</a></li>
+      <li class="stp"><span class="n">2</span><h3>Fund it through Zcash</h3><p>Your wallet pays a one-time NEAR Intents deposit address and the SOL arrives as ZEC at your own shielded Zcash address. Later, in an amount you choose, ZEC goes back out and lands as SOL in the vault key. The two sides share nothing but the shielded pool.</p><a href="#fund">Plan the route →</a></li>
+      <li class="stp"><span class="n">3</span><h3>Buy from the vault</h3><p>Stocks, pre-IPO and yield, bought with the vault key's SOL through Jupiter. On chain, a wallet with no past buys some stock. Nothing points back to you.</p><a href="#vault">Open the board →</a></li>
+      <li class="stp"><span class="n">4</span><h3>Cash out to shielded ZEC</h3><p>When you sell, the vault key pays a deposit address and native ZEC arrives at your shielded Zcash address. The trail ends inside the shielded pool, where sender, receiver and amount are encrypted.</p><a href="#fund">Cash out →</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- KEYS -->
+<section class="sec" id="keys">
+  <div class="shead rv"><span class="num">03</span><span class="lbl">Vault keys</span><span class="ln"></span><span class="st mono" id="ghostCount">In this browser</span></div>
+  <h2 class="split">Keys that live <em>only here.</em></h2>
+  <p class="sub rv">Use one key per job: one to hold stocks, one to hold yield, one to cash out. Keys are free to make and cost nothing to keep. Download each key file before you fund it; clear this browser and lose the file, and the wallet is gone with whatever is in it.</p>
+  <div class="card tool rv">
+    <div class="ch"><b>Your vault keys</b><span class="mono dim">tweetnacl · ed25519 · never sent anywhere</span></div>
+    <div class="row"><button class="btn gold" type="button" id="ghostNew"><span class="dot"></span>New vault key</button><label class="btn line" for="ghostFile">Import a key file</label><input type="file" id="ghostFile" accept="application/json,.json" hidden></div>
+    <div class="glist" id="ghostList"></div>
+    <div class="sendbox" id="sendBox" hidden>
+      <b>Send SOL from <span id="sendFrom"></span></b>
+      <div class="row"><input class="in" id="sendTo" placeholder="Solana address" autocomplete="off"><input class="in sm" id="sendAmt" inputmode="decimal" placeholder="SOL" autocomplete="off"><button class="btn gold" type="button" id="sendGo">Sign and send</button><button class="btn line" type="button" id="sendX">Cancel</button></div>
+    </div>
+    <p class="msg" id="ghostMsg"></p>
+  </div>
+</section>
+
+<!-- FUND -->
+<section class="sec" id="fund">
+  <div class="shead rv"><span class="num">04</span><span class="lbl">Fund and cash out</span><span class="ln"></span><span class="st mono" id="hopState">Live quotes from NEAR Intents</span></div>
+  <h2 class="split">In through the shielded pool. <em>Out the same way.</em></h2>
+  <p class="sub rv">ZEALTH routes through NEAR Intents: you pay a one-time deposit address and a solver delivers the other side from its own funds. On chain, your wallet pays a stranger, and the vault key is paid by a different stranger.</p>
+  <div class="vgrid">
+    <div class="card tool rv" id="toolHop">
+      <div class="routes" id="routes">
+        <button class="route on" type="button" data-r="direct"><b>Direct</b><span>SOL in, SOL out to a vault key. About 20 seconds.</span></button>
+        <button class="route" type="button" data-r="zcash"><b>Through Zcash</b><span>Two legs, your own shielded Zcash wallet in the middle.</span></button>
+        <button class="route" type="button" data-r="exit"><b>Cash out to ZEC</b><span>From a vault key into ZEC at your shielded address.</span></button>
+      </div>
+      <div id="hopForm">
+        <div class="g2"><div><label class="lab" for="hopAmt">Amount (SOL)</label><input class="in" id="hopAmt" inputmode="decimal" placeholder="0.5" autocomplete="off"></div><div><label class="lab" for="hopGhost" id="hopGhostL">To vault key</label><select class="in" id="hopGhost"></select></div></div>
+        <div id="zField" hidden><label class="lab" for="hopZec">Your Zcash address (shielded)</label><input class="in" id="hopZec" placeholder="u1… from your Zcash wallet" autocomplete="off"></div>
+        <div class="row"><button class="btn line" type="button" id="hopQuote">Get a live quote</button><button class="btn gold" type="button" id="hopStart" disabled>Start</button></div>
+        <div class="out" id="hopOut"></div>
+        <div class="rmap" id="hopMap" hidden></div>
+        <ol class="hsteps" id="hopSteps"></ol>
+        <p class="msg" id="hopMsg"></p>
+      </div>
+    </div>
+    <div class="card flowcard rv" style="--d:120ms">
+      <div class="ch"><b>What each side sees</b><span class="mono dim">the route, drawn</span></div>
+      <div class="flow" id="flow">
+        <div class="fn"><i></i><b>Your wallet</b><span>pays a one-time deposit address</span></div>
+        <div class="fl"><em></em></div>
+        <div class="fn"><i></i><b>NEAR Intents</b><span>a solver fills from its own funds</span></div>
+        <div class="fl"><em></em></div>
+        <div class="fn z"><i></i><b>Shielded pool</b><span>sender, receiver, amount encrypted</span></div>
+        <div class="fl"><em></em></div>
+        <div class="fn"><i></i><b>Vault key</b><span>paid by a solver it never met</span></div>
+      </div>
+      <dl class="kv small">
+        <dt>Direct</dt><dd>Breaks the public link. NEAR Intents and the solver can see both ends.</dd>
+        <dt>Through Zcash</dt><dd>Leg one ends in your own Zcash wallet; leg two starts there, when and how much you choose. Each quote shows its time estimate before you pay.</dd>
+        <dt>Cash out</dt><dd>The vault key pays a SOL to ZEC deposit address; native ZEC lands at your u1 address.</dd>
+        <dt>Cost</dt><dd>The fee inside each quote plus Solana network fees. ZEALTH adds nothing.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="sec" id="portfolio">
+  <div class="shead rv"><span class="num">05</span><span class="lbl">Your private portfolio</span><span class="ln"></span><span class="st mono" id="pfState">Read from Solana</span></div>
+  <h2 class="split">Everything you hold. <em>Only you can see it's yours.</em></h2>
+  <p class="sub rv">Your vault keys, read straight from the chain and priced from the board. Anyone can see these balances; nobody can see that they belong to you.</p>
+  <div class="card tool rv">
+    <div class="ch"><b>Holdings</b><button class="btn sm line" type="button" id="pfRefresh">Refresh</button></div>
+    <div class="pfsum" id="pfSum"><div><span>Total value</span><b id="pfTotal">—</b></div><div><span>Vault keys</span><b id="pfKeys">—</b></div><div><span>Assets held</span><b id="pfCount">—</b></div></div>
+    <div class="pflist" id="pfList"><div class="empty">Make a vault key to see a portfolio here.</div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="shead rv"><span class="num">06</span><span class="lbl">Why hide it</span><span class="ln"></span></div>
+  <h2 class="split">A public wallet is a <em>public bank statement.</em></h2>
+  <div class="quad">
+    <article class="card info rv"><h3>Your net worth, on a billboard</h3><p>Put stocks in the wallet you use every day and anyone with your address sees the whole portfolio, every buy, every sale and the price you paid.</p></article>
+    <article class="card info rv" style="--d:80ms"><h3>Trackers and copy-traders</h3><p>Wallet trackers flag big holders and follow them. Size gets front-run, and a wallet that wins gets copied and dumped on.</p></article>
+    <article class="card info rv" style="--d:160ms"><h3>One link is enough</h3><p>Analytics tools join wallets by who funded them, timing, amounts and shared counterparties. One direct transfer from your main wallet and the vault is yours, in public, for good.</p></article>
+    <article class="card info rv" style="--d:240ms"><h3>Old money doesn't post its wallet</h3><p>Banks keep statements private by default. On a public chain, privacy has to be built. ZEALTH builds it with a wallet that has no past and a route through Zcash.</p></article>
+  </div>
+</section>
+
+<!-- ZCASH -->
+<section class="sec" id="zcash">
+  <div class="shead rv"><span class="num">07</span><span class="lbl">Why Zcash</span><span class="ln"></span><span class="st mono" id="zState">Reading Zcash…</span></div>
+  <h2 class="split">The shield <em>in the middle.</em></h2>
+  <div class="zgrid">
+    <div class="card zlive rv">
+      <div class="ch"><b>Zcash, live</b><span class="mono dim">Blockchair · CoinGecko</span></div>
+      <dl class="kv big">
+        <dt>ZEC price</dt><dd id="zP">—</dd>
+        <dt>Newest block</dt><dd id="zH">—</dd>
+        <dt>Mined</dt><dd id="zAgo">—</dd>
+        <dt>Transactions, 24 h</dt><dd id="zTx">—</dd>
+        <dt>Mempool</dt><dd id="zMp">—</dd>
+        <dt>Supply cap</dt><dd>21,000,000 ZEC</dd>
+      </dl>
+    </div>
+    <div class="zfacts">
+      <article class="card info rv"><h3>Proof without showing</h3><p>Shielded Zcash transactions carry a zk-SNARK: a short proof that the inputs exist and add up, while sender, receiver, amount and memo stay encrypted. Live since 28 October 2016.</p></article>
+      <article class="card info rv" style="--d:80ms"><h3>No trusted setup</h3><p>The current shielded pool, Orchard, arrived with NU5 in May 2022 and runs on Halo 2, which needs no trusted setup. Unified addresses (u1…) send to it by default.</p></article>
+      <article class="card info rv" style="--d:160ms"><h3>Show your accountant, not the world</h3><p>A viewing key lets you share your history with an accountant or an auditor without giving them any power to spend.</p></article>
+      <article class="card info rv" style="--d:240ms"><h3>Ready for what's next</h3><p>NU8 went live on 17 December 2026 and added post-quantum transparent addresses secured by Bonsai, a hash-based signature scheme.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- LIMITS -->
+<section class="sec" id="limits">
+  <div class="shead rv"><span class="num">08</span><span class="lbl">What it can't hide</span><span class="ln"></span></div>
+  <h2 class="split">Privacy fails at the edges, <em>not in the math.</em></h2>
+  <div class="lgrid">
+    <div class="lim rv"><b>Timing</b><span>Send 0.5 SOL in and fund a key with 0.499 SOL twenty seconds later, and the two line up. Wait between legs.</span></div>
+    <div class="lim rv" style="--d:60ms"><b>Amounts</b><span>Odd or round numbers repeat across a route. Send amounts that don't match what comes out.</span></div>
+    <div class="lim rv" style="--d:120ms"><b>The direct route</b><span>On a direct route NEAR Intents and the solver see both ends. The Zcash route removes that while the ZEC rests shielded.</span></div>
+    <div class="lim rv" style="--d:180ms"><b>Transparent ZEC</b><span>t1 addresses are public like Bitcoin's. Only shielded funds (u1 addresses) are private.</span></div>
+    <div class="lim rv" style="--d:240ms"><b>Issuers</b><span>xStocks, PreStocks and USDY issuers can pause or freeze their tokens and do not offer them to US persons.</span></div>
+    <div class="lim rv" style="--d:300ms"><b>Your IP and this browser</b><span>Servers you talk to, ZEALTH's included, see your IP. Anyone with this device can use the keys in it.</span></div>
+  </div>
+</section>
+
+<!-- TOKEN -->
+<section class="sec" id="token">
+  <div class="shead rv"><span class="num">09</span><span class="lbl">$ZEALTH</span><span class="ln"></span></div>
+  <h2 class="split">The vault's <em>own coin.</em></h2>
+  <p class="sub rv">$ZEALTH launches on pump.fun. It is public on purpose: the one thing in this vault that anyone can see.</p>
+  <div class="ca rv" id="caBox"><div><b>Contract address</b><span>Posted here and in the pinned post at the same moment. Anyone posting one before that is not ZEALTH.</span></div><span class="mono soon">not live</span></div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="shead rv"><span class="num">10</span><span class="lbl">Before you put money in</span><span class="ln"></span></div>
+  <h2 class="split">The obvious <em>questions.</em></h2>
+  <div class="faq">
+    <details class="rv"><summary>Is ZEALTH a mixer?</summary><p>No. It never pools or holds anyone's funds. It makes keys in your browser and routes your own swaps through NEAR Intents and your own Zcash wallet. Every transaction is yours, signed here and visible on its chain.</p></details>
+    <details class="rv"><summary>Does ZEALTH hold my keys or my assets?</summary><p>No. Vault keys are made and kept in this browser and never sent anywhere. Your stocks, pre-IPO tokens and USDY sit in your own keys. Lose the browser data and the key file and nobody can recover them, including us.</p></details>
+    <details class="rv"><summary>What can ZEALTH's server see?</summary><p>The requests you send through it: addresses you look up, quotes you ask for, transactions you broadcast, and your IP address. It stores none of it. The hosting provider keeps standard request logs.</p></details>
+    <details class="rv"><summary>What does it cost?</summary><p>The fee inside each NEAR Intents quote, Solana network fees and the price impact of your swaps. ZEALTH adds nothing on top.</p></details>
+    <details class="rv"><summary>What if a route fails?</summary><p>NEAR Intents refunds a swap it cannot fill to the refund address in the quote after its deadline. The route builder shows the status the whole time.</p></details>
+    <details class="rv"><summary>Can I use it from the US?</summary><p>The issuers of xStocks, PreStocks and USDY do not offer them to US persons. Check what applies where you live before you buy.</p></details>
+    <details class="rv"><summary>Is ZEALTH affiliated with Zcash, Backed, Ondo or PreStocks?</summary><p>No. ZEALTH is independent. It is not affiliated with Zcash, Solana, NEAR, Jupiter, Backed, Ondo, PreStocks or any issuer named here, and nothing here is financial advice.</p></details>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <h2 class="split">Hold more. <em>Show less.</em></h2>
+  <p class="sub rv">Make a vault key, fund it through Zcash, and buy the world's best assets where nobody can see it's you.</p>
+  <div class="ctas rv"><a class="btn gold big" href="#keys"><span class="dot"></span>Make a vault key</a><a class="btn big line" href="#fund">Plan a route</a></div>
+</section>
+</main>
+<script src="/assets/js/vendor/nacl-fast.min.js"></script>
+<script type="module" src="/assets/js/zealth.js?v=1"></script>
+</body>
+</html>
